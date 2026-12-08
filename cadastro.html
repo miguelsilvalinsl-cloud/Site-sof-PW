@@ -69,52 +69,51 @@
 
     <script>
 
-       $('#telefone').mask('(00) 00000-0000')
-       $('#cpf').mask('000.000.000-00')
+       $(document).ready(function () {
+    $('#telefone').mask('(00) 00000-0000');
+    $('#cpf').mask('000.000.000-00');
 
-,
+    $('#btnEnviar').on('click', function (e) {
+        let formularioValido = true;
 
-        $('#btnEnviar').on('click', function () {
+        const nome = $('#nome').val().trim();
+        if (nome === '') {
+            $('#nome').removeClass('sucesso').addClass('erro');
+            formularioValido = false;
+        } else {
+            $('#nome').removeClass('erro').addClass('sucesso');
+        }
 
-            const nome = $('#nome').val().trim()
-            if (nome === '') {
-                $('#nome').addClass('erro')
-            }
-            else {
-                $('#nome').removeClass('erro').addClass('sucesso')
-            }
+        const email = $('#email').val().trim();
+        const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (email === '' || !regexEmail.test(email)) {
+            $('#email').removeClass('sucesso').addClass('erro');
+            formularioValido = false;
+        } else {
+            $('#email').removeClass('erro').addClass('sucesso');
+        }
 
+        const cpf = $('#cpf').val().trim();
+        if (cpf.length !== 14) {
+            $('#cpf').removeClass('sucesso').addClass('erro');
+            formularioValido = false;
+        } else {
+            $('#cpf').removeClass('erro').addClass('sucesso');
+        }
 
+        const telefone = $('#telefone').val().trim();
+        if (telefone.length < 14 || telefone.length > 15) {
+            $('#telefone').removeClass('sucesso').addClass('erro');
+            formularioValido = false;
+        } else {
+            $('#telefone').removeClass('erro').addClass('sucesso');
+        }
 
-            const email = $('#email').val().trim()
-            if (email === '') {
-                $('#email').addClass('erro')
-            }
-
-            else {
-                $('#email').removeClass('erro').addClass('sucesso')
-            }
-
-            const cpf = $('#cpf').val().trim()
-            if (cpf === '') {
-                $('#cpf').addClass('erro')
-            }
-
-            else {
-                $('#cpf').removeClass('erro').addClass('sucesso')
-            }
-            
-            const telefone = $('#telefone').val().trim()
-            if (telefone === '' || telefone.lenght < limite ||  telefone.lenght > limite ) {
-                $('#telefone').addClass('erro')
-                 
-                   $(this).val(telefone);
-            }
-             
-            else {
-                $('#telefone').removeClass('erro').addClass('sucesso')
-            }
-        })
+        if (!formularioValido) {
+            e.preventDefault();
+        }
+    });
+});
     </script>
      <hr>
   <footer class="text-white pt-2 pb-2" style="background-color: #191919; box-shadow: 0 0 15px #fff;">
